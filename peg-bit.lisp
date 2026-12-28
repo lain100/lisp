@@ -95,7 +95,7 @@
         for prev = nil then to
         for (from . to) in move
         unless (eq prev from)
-        do (format t "~@[]~*~][~d" prev from)
+        do (format t "~@[~*]~][~d" prev from)
         do (format t ",~d" to)
         finally (format t "]~%")))
 
@@ -123,7 +123,7 @@
         with board = (logxor init-board (logior from del to))
         for limit from (lower-value board to) to max-jump
         do (format t "- ~d -~%" limit)
-        (id-search board 1 1 limit `((,from . ,to)))
+        (id-search board 1 1 limit `(,(cons from to)))
         until (plusp *count-answer*)
         finally (print *count-answer*)))
 
